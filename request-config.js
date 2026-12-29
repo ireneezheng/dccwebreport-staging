@@ -1,7 +1,7 @@
-// Requests only; the existing DCC_CONFIG auth/database settings remain unchanged.
-// To test live mode, follow documentation/letter-requests-backend.md on a TEST project.
+// Staging ONLY: live submissions use the isolated DCC testing project.
+// The Turnstile site key is public; its secret stays in Supabase Edge Function secrets.
 window.DCC_REQUESTS_CONFIG = {
-  mode: "demo",
-  approvedProjectUrl: "",
-  turnstileSiteKey: ""
+  mode: "live",
+  approvedProjectUrl: "https://srhtwwuqxqbcsmmoxnfz.supabase.co",
+  turnstileSiteKey: "0x4AAAAAAHHV2LO0QuMNrV8g"
 };
