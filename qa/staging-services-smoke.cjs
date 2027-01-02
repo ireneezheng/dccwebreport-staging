@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const base='https://ireneezheng.github.io/dccwebreport-staging/';
 const origin='https://ireneezheng.github.io';
 const db='https://srhtwwuqxqbcsmmoxnfz.supabase.co';
-const version='services-7807eee';
+const version='services-6bf8307';
 const localCtx={window:{}};
 vm.runInNewContext(fs.readFileSync('config.js','utf8'),localCtx);
 vm.runInNewContext(fs.readFileSync('request-config.js','utf8'),localCtx);
@@ -49,6 +49,7 @@ async function run(){
   const script=await read(name+'?v='+version);assert.match(script,/DCCService|DCCServices/);
  }
  assert.match(await read('request-type-selector.js?v='+version),/data-request-type-picker/);
+ assert.doesNotMatch(await read('request-ui.js?v='+version),/data-req-tab|>Return a number</i,'Employee Letter Number tabs should be absent');
  const registry={window:{}};
  vm.runInNewContext(await read('services.js?v='+version),registry);
  const mdl=registry.window.DCCServices;
