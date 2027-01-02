@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const base='https://ireneezheng.github.io/dccwebreport-staging/';
 const origin='https://ireneezheng.github.io';
 const db='https://srhtwwuqxqbcsmmoxnfz.supabase.co';
-const version='services-9e4e991';
+const version='services-4e78ea8';
 const localCtx={window:{}};
 vm.runInNewContext(fs.readFileSync('config.js','utf8'),localCtx);
 vm.runInNewContext(fs.readFileSync('request-config.js','utf8'),localCtx);
@@ -52,6 +52,7 @@ async function run(){
  const serviceUI=await read('service-request-ui.js?v='+version);
  assert.doesNotMatch(serviceUI,/New service request|Track \/ revise request/i,'Employee service toolbar should be absent');
  assert.match(serviceUI,/view=track/,'Receipt tracking route should be present');
+ assert.ok(serviceUI.includes('ncrEmployeeKeys=["registered","title","owner"]'),'NCR employee form should use only three fields');
  assert.doesNotMatch(await read('request-ui.js?v='+version),/data-req-tab|>Return a number</i,'Employee Letter Number tabs should be absent');
  const registry={window:{}};
  vm.runInNewContext(await read('services.js?v='+version),registry);
