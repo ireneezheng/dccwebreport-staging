@@ -1,11 +1,13 @@
 # DCC Workspace — staging preview
 
-This repository is a static test-only deployment copy of the frontend from `ireneezheng/dccwebreport` branch `request` (commit `8eb95f55c4b44004f79111b0ef018c7644965b82`). Development remains in the original repository; this is not a second source of truth.
+Synthetic test data only. The staging preview is isolated from production. Public Letter, Zoom, and Services requests are enabled against the same staging Supabase project. The original production repository and site are unchanged.
 
-The Supabase browser configuration targets the isolated staging project. Public Letter Number Request targets the staging service; do not enter real records. No secret keys or database data are included. The original production site is unchanged. Configure GitHub Pages to deploy from this repository's `main` branch, root directory.
+Source: [dccwebreport services commit 4211309](https://github.com/ireneezheng/dccwebreport/commit/42113096ae9d69a643f5b48c9aae03932d97ba80). The copy retains the staging-only public configuration, the existing staging Turnstile site key, and test environment banners. Never replace the staging config with production values. No secrets or database records are included.
 
-## Staging MDL integration
-Run `supabase/letter-requests-mdl.sql` from the source `request` branch in the existing staging database before issuing letters. The frontend disables live issuance if the migration is missing. Previously issued test letters can be registered explicitly.
+## QA
 
-## Zoom Meeting Request preview
-Synthetic data only. Local browser UI preview; no Supabase, Zoom, Outlook or WhatsApp connection. Workflow tests are in the source request branch.
+The staging smoke workflow verifies that GitHub Pages serves the expected revision, that the public application is wired to the staging-only project, and that the deployed Services gateway accepts an approved origin but rejects malformed payloads and an unapproved origin. These probes cannot create requests or MDL records. The source repository's disposable-database and mocked-browser QA cover the full request lifecycle, including atomic MDL completion. A real successful employee submission requires a live Turnstile challenge and a real staging admin session; the smoke workflow does not bypass either.
+
+## Deployment
+
+Pages deploys from this isolated repository's main branch; this is not the main branch of dccwebreport. All real workspace data must stay out of this preview.

@@ -1,7 +1,7 @@
 /* Live Zoom request adapter. This module never stores credentials or requests. */
 (function(factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else window.DCCZoomAPI=api})(function(){"use strict";
  const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i,TOKEN=/^[0-9a-f]{64}$/i;
- const mode=()=>globalThis.DCC_REQUESTS_CONFIG?.zoomMode==="live"?"live":"demo";
+ const mode=()=>{const r=globalThis.DCC_REQUESTS_CONFIG;if(!r||r.releasePending===true)return "disabled";return ["live","demo"].includes(r.zoomMode)?r.zoomMode:r.mode==="demo"&&r.zoomMode==null?"demo":"disabled"};
  function config(){
   if(mode()!=="live")throw Error("Live Zoom requests are disabled.");
   const r=globalThis.DCC_REQUESTS_CONFIG,b=globalThis.DCC_CONFIG,url=String(b?.url||"").replace(/\/$/,"");
@@ -12,7 +12,7 @@
  function privateLink(c,base){if(!validCode(c))throw Error("Invalid private link");const u=new URL(base);u.search="";u.hash=new URLSearchParams({id:c.id,token:c.token}).toString();return u.href}
  function validCode(c){return !!c&&UUID.test(c.id||"")&&TOKEN.test(c.token||"")}
  function parseLink(value,base){try{const expected=new URL(base),u=new URL(value,base);if(u.origin!==expected.origin||u.pathname!==expected.pathname||u.username||u.password)return null;const h=new URLSearchParams(u.hash.slice(1)),c={id:h.get("id")?.toLowerCase(),token:h.get("token")?.toLowerCase()};return validCode(c)?c:null}catch{return null}}
- function mapRecord(r){if(!r?.id||!r.payload||!Number.isInteger(r.version))throw Error("Invalid Zoom response.");return {...r.payload,id:r.id,status:r.status,version:r.version,accountId:r.account_id,assignedLabel:r.assigned_label,createdAt:r.created_at,updatedAt:r.updated_at,reason:r.reason||"",manualMeeting:r.manual_meeting?{joinUrl:r.manual_meeting.join_url,meetingId:r.manual_meeting.meeting_id,passcode:r.manual_meeting.passcode||"",updatedAt:r.manual_meeting.updated_at}:null,history:(r.history||[]).map(h=>({title:h.event,actor:h.actor_name,at:h.occurred_at,detail:h.detail||""}))}}
+ function mapRecord(r){if(!r?.id||!r.payload||!Number.isInteger(r.version))throw Error("Invalid Zoom response.");const {whatsapp,...payload}=r.payload;return {...payload,id:r.id,status:r.status,version:r.version,accountId:r.account_id,assignedLabel:r.assigned_label,createdAt:r.created_at,updatedAt:r.updated_at,reason:r.reason||"",manualMeeting:r.manual_meeting?{joinUrl:r.manual_meeting.join_url,meetingId:r.manual_meeting.meeting_id,passcode:r.manual_meeting.passcode||"",updatedAt:r.manual_meeting.updated_at}:null,history:(r.history||[]).map(h=>({title:h.event,actor:h.actor_name,at:h.occurred_at,detail:h.detail||""}))}}
  async function employee(action,payload,challenge){
   const c=config();
   if(!["submit","status","resubmit"].includes(action)||!validCode(payload)||!challenge)throw Error("A valid request link and security verification are required.");

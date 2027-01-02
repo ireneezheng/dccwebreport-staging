@@ -2,13 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#315ddf">
 <title>STAGING · Letter Number Request · DCC Workspace</title>
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="request-ui.css?v=20261230-requester-receipt">
+<link rel="stylesheet" href="styles.css?v=services-4211309">
+<link rel="stylesheet" href="request-ui.css?v=services-4211309">
 </head>
 <body class="req-public">
 <div class="staging-banner" role="note"><strong>STAGING / TEST ENVIRONMENT</strong> · Synthetic data only. Do not enter real DCC records.</div>
@@ -18,13 +17,14 @@
     <span class="req-site-label">PLTU KALTENG-1</span>
   </div>
 </header>
-<main class="req-public-main"><nav class="req-service-switch" aria-label="Request service"><a href="request.html" aria-current="page">Letter numbers</a><a href="request-zoom.html">Zoom meetings</a></nav><div id="request-public"></div></main>
+<main class="req-public-main"><nav class="req-service-switch" aria-label="Request service"><a href="request.html" aria-current="page">Letter numbers</a><a href="request-zoom.html">Zoom meetings <span class="req-preview-label">Preview</span></a><a href="request-services.html" data-service-request-link hidden>DCC services</a></nav><div id="request-public"></div></main>
 <footer class="req-public-footer">PT SKS Listrik Kalimantan · Document Control</footer>
-<script src="config.js"></script>
-<script src="request-config.js?v=20261230-zoom-live"></script>
+<script src="config.js?v=services-4211309"></script>
+<script src="request-config.js?v=services-4211309"></script>
+<script>if(window.DCC_REQUESTS_CONFIG?.releasePending!==true&&window.DCC_REQUESTS_CONFIG?.serviceMode==="live") document.querySelectorAll("[data-service-request-link]").forEach(e=>e.hidden=false);</script>
 <script>if(window.DCC_REQUESTS_CONFIG?.zoomMode==="live") document.querySelectorAll(".req-service-switch .req-preview-label").forEach(e=>e.remove());</script>
-<script src="request-api.js?v=20261230-mdl"></script>
-<script src="request-ui.js?v=20261230-requester-receipt"></script>
+<script src="request-api.js?v=services-4211309"></script>
+<script src="request-ui.js?v=services-4211309"></script>
 <script>window.DCCRequests.mountPublic(document.getElementById("request-public"));</script>
 </body>
 </html>

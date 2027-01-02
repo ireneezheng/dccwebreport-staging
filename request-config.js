@@ -3,6 +3,8 @@
 window.DCC_REQUESTS_CONFIG = {
   mode: "live",
   zoomMode: "live",
+  serviceMode: "live",
+  releasePending: false,
   approvedProjectUrl: "https://srhtwwuqxqbcsmmoxnfz.supabase.co",
   turnstileSiteKey: "0x4AAAAAAHHV2LO0QuMNrV8g"
 };

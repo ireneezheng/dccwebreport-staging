@@ -220,7 +220,7 @@ async function history(id){
  return data.map(a=>({...a,actor_name:getName(a.actor_id)}));
 }
 async function importMDL(records,commit=false){
- assertReady();const generation=connectionSerial,actor=user.id;
+ assertReady();const r=window.DCC_REQUESTS_CONFIG;if(!r||r.releasePending===true||r.mode==="disabled"||r.zoomMode==="disabled")throw Error("MDL import has not been activated.");const generation=connectionSerial,actor=user.id;
  if(!Array.isArray(records)||records.length<1||records.length>500)throw Error("Import 1–500 rows.");
  const {data,error}=await client.rpc("dcc_mdl_import_documents",{p_rows:records,p_commit:commit===true});
  if(error)throw Error(error.code==="PGRST202"?"MDL import setup is not installed yet. Ask DCC to apply mdl-import.sql.":error.message);
