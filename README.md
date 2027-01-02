@@ -1,8 +1,8 @@
 # DCC Workspace — staging preview
 
-Synthetic test data only. The staging preview is isolated from production. Public Letter, Zoom, and Services requests are enabled against the same staging Supabase project. The original production repository and site are unchanged.
+Synthetic test data only. The staging preview is isolated from production. A single employee request type dropdown exposes Letter, Zoom, and eight DCC service categories. Public Letter, Zoom, and Services requests are enabled against the same staging Supabase project. The original production repository and site are unchanged.
 
-Source: [dccwebreport services commit 4211309](https://github.com/ireneezheng/dccwebreport/commit/42113096ae9d69a643f5b48c9aae03932d97ba80). The copy retains the staging-only public configuration, the existing staging Turnstile site key, and test environment banners. Never replace the staging config with production values. No secrets or database records are included.
+Source: [dccwebreport services commit 68494e1](https://github.com/ireneezheng/dccwebreport/commit/68494e1e50dbcc75e04ead0d7bd221dc6da2bf1b). The copy retains the staging-only public configuration, the existing staging Turnstile site key, and test environment banners. Never replace the staging config with production values. No secrets or database records are included.
 
 ## QA
 

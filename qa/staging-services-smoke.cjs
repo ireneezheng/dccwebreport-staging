@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const base='https://ireneezheng.github.io/dccwebreport-staging/';
 const origin='https://ireneezheng.github.io';
 const db='https://srhtwwuqxqbcsmmoxnfz.supabase.co';
-const version='services-4211309';
+const version='services-68494e1';
 const localCtx={window:{}};
 vm.runInNewContext(fs.readFileSync('config.js','utf8'),localCtx);
 vm.runInNewContext(fs.readFileSync('request-config.js','utf8'),localCtx);
@@ -31,6 +31,10 @@ async function run(){
   const html=await read(path);
   assert.ok(html.includes('STAGING / TEST ENVIRONMENT'),path+' missing staging warning');
   assert.ok(html.includes('request-config.js?v='+version),path+' stale config reference');
+  if(['request.html','request-zoom.html','request-services.html'].includes(path)){
+   assert.ok(html.includes('id="request-type"')&&html.includes('request-type-selector.js?v='+version),path+' missing employee dropdown');
+   assert.ok(!html.includes('class="req-service-switch"'),path+' still has old request tabs');
+  }
  }
  const deployed={window:{}};
  vm.runInNewContext(await read('config.js'),deployed);
@@ -44,7 +48,8 @@ async function run(){
  for(const name of ['service-request-api.js','service-request-ui.js','services.js']){
   const script=await read(name+'?v='+version);assert.match(script,/DCCService|DCCServices/);
  }
- console.log('PASS: live staging Pages revision, staging-only configuration, legacy request routes and Services assets');
+ assert.match(await read('request-type-selector.js?v='+version),/data-request-type-picker/);
+ console.log('PASS: live staging Pages revision, staging-only configuration, employee request dropdown, legacy request routes and Services assets');
  const endpoint=db+'/functions/v1/dcc-service-request';
  const headers={origin,'Content-Type':'application/json',apikey:cfg.publishableKey};
  const pre=await fetch(endpoint,{method:'OPTIONS',headers:{origin,'Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'content-type,apikey'},signal:AbortSignal.timeout(15000)});
