@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const base='https://ireneezheng.github.io/dccwebreport-staging/';
 const origin='https://ireneezheng.github.io';
 const db='https://srhtwwuqxqbcsmmoxnfz.supabase.co';
-const version='services-68494e1';
+const version='services-7807eee';
 const localCtx={window:{}};
 vm.runInNewContext(fs.readFileSync('config.js','utf8'),localCtx);
 vm.runInNewContext(fs.readFileSync('request-config.js','utf8'),localCtx);
@@ -49,6 +49,11 @@ async function run(){
   const script=await read(name+'?v='+version);assert.match(script,/DCCService|DCCServices/);
  }
  assert.match(await read('request-type-selector.js?v='+version),/data-request-type-picker/);
+ const registry={window:{}};
+ vm.runInNewContext(await read('services.js?v='+version),registry);
+ const mdl=registry.window.DCCServices;
+ assert.equal(JSON.stringify(Array.from(mdl.publicRequestDefs,d=>d.id)),JSON.stringify(['ncr','memo','mom','moc','mou']));
+ for(const id of ['trans-out','trans-in','contract'])assert.ok(mdl.byId(id),'Missing internal MDL definition: '+id);
  console.log('PASS: live staging Pages revision, staging-only configuration, employee request dropdown, legacy request routes and Services assets');
  const endpoint=db+'/functions/v1/dcc-service-request';
  const headers={origin,'Content-Type':'application/json',apikey:cfg.publishableKey};
